@@ -160,6 +160,10 @@ default_floating = true
 #  Mod = Super (Alt when running nested inside another compositor).
 # ══════════════════════════════════════════
 
+[[scratchpad]]
+name = "general"
+layout.mode = "dwindle"
+
 [keybinds]
 
 # Window / session
@@ -214,10 +218,9 @@ umbriel msg output-focus-next
 ''' }
 
 # Scratchpad
-"Mod+Shift+Space" = "window-move-to-scratchpad"
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+Space" = "window-move-to-scratchpad general"
+"Mod+Space" = "scratchpad-toggle general"
+"Mod+Ctrl+Space" = "window-restore-from-scratchpad general"
 
 # Focus navigation
 "Mod+H" = "window-focus-left"
