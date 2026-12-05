@@ -3,7 +3,7 @@
 # ══════════════════════════════════════════
 
 [general]
-autostart = ["noctalia", "/home/jeffrey/.local/bin/vw-backup.sh", "umbriel-fms"]
+autostart = ["noctalia", "/home/jeffrey/.local/bin/vw-backup.sh"]
 show_cheatsheet = false
 focus_on_activate = true
 
@@ -41,6 +41,7 @@ accel_profile = "flat"
 [input.focus]
 follows_mouse = "always"
 follows_mouse_max_scroll = 0.0
+hover_raises = false
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
