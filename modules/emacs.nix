@@ -23,6 +23,7 @@
     };
 
     home.packages = with pkgs; [
+      luau-lsp
       cmake
       gcc
       libtool
