@@ -25,6 +25,9 @@ scroll_factor = 1.0
 tap_and_drag = true
 drag_lock = "timeout"
 
+[input.touchpad.gestures.four_finger]
+up = "overview_spread"
+
 [input.tablet]
 enabled = true
 map_to_output = "DP-2"
