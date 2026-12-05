@@ -7,6 +7,28 @@
 }:
 let
   flakeDir = config.programs.nh.flake;
+
+  umbriel-fms = pkgs.writeShellApplication {
+    name = "umbriel-fms";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      last=""
+      umbriel subscribe workspaces | while IFS= read -r line; do
+        layout=$(printf '%s\n' "$line" | jq -r '
+          .data | (if type=="array" then . else (.workspaces // []) end)
+          | map(select(.focused)) | .[0].layout // empty' || true)
+
+        if [ -z "$layout" ]; then continue; fi
+
+        if [ "$layout" = stacking ]; then want=off; else want=always; fi
+        if [ "$want" = "$last" ]; then continue; fi
+
+        if umbriel config set input.focus.follows_mouse "\"$want\""; then
+          last=$want
+        fi
+      done
+    '';
+  };
 in
 {
   imports = [
@@ -163,6 +185,7 @@ in
 
       home.packages = with pkgs; [
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+        umbriel-fms
         swappy
         mpv
         wl-clipboard

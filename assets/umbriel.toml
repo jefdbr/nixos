@@ -3,7 +3,7 @@
 # ══════════════════════════════════════════
 
 [general]
-autostart = ["noctalia", "/home/jeffrey/.local/bin/vw-backup.sh"]
+autostart = ["noctalia", "/home/jeffrey/.local/bin/vw-backup.sh", "umbriel-fms"]
 show_cheatsheet = false
 focus_on_activate = true
 
@@ -34,7 +34,7 @@ enabled = false
 accel_profile = "flat"
 
 [input.focus]
-follows_mouse = "sloppy"
+follows_mouse = "always"
 follows_mouse_max_scroll = 0.0
 
 [input.cursor]
@@ -42,12 +42,14 @@ theme = "Bibata-Modern-Ice"
 size = 24
 
 # ══════════════════════════════════════════
-#  OUTPUTS / MONITORS
-#  Managed by noctalia plugin
+# Includes
 # ══════════════════════════════════════════
 
 [include]
 files = ["outputs.toml"]
+
+[include.optional]
+files = ["noctalia-screen-mirror.toml"]
 
 # ══════════════════════════════════════════
 #  LAYOUT
@@ -154,6 +156,10 @@ default_maximize_to_edges = true
 match.app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-Default$" # Bitwarden extension popup
 default_floating = true
 
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "forced"
+
 # ══════════════════════════════════════════
 #  KEY BINDINGS
 #  Defining [keybinds] replaces all of Umbriel's built-in binds.
@@ -175,7 +181,7 @@ layout.mode = "dwindle"
 # Escape hatch when a game/remote desktop grabs all shortcuts
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 # "Alt+Tab" = { action = "spawn noctalia msg window-switcher" }
-"Mod+Shift+L" = "workspace-set-layout toggle scrolling dwindle"
+"Mod+Shift+L" = "workspace-set-layout toggle scrolling dwindle stacking"
 
 # App launchers
 "Mod+T" = { action = "spawn kitty", repeat = false }
@@ -202,32 +208,7 @@ layout.mode = "dwindle"
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+P" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
 
-"Mod+Alt+P" = { repeat = false, action = '''spawn
-# Toggle off
-if pkill -x wl-mirror; then
-  umbriel msg output-focus-next
-  exit 0
-fi
-
-o="$(umbriel outputs --json)" || exit 1
-cur="$(printf '%s' "$o" | jq -r '.[] | select(.focused) | .name')"
-others="$(printf '%s' "$o" | jq -r '.[] | select(.enabled and (.focused | not)) | .name')"
-
-[ -n "$cur" ] && [ -n "$others" ] || exit 0
-
-# Skip the menu when there's only one choice
-if [ "$(printf '%s\n' "$others" | wc -l)" -eq 1 ]; then
-  src="$others"
-else
-  src="$(printf '%s\n' "$others" | noctalia dmenu -p 'Show which screen here?')" || exit 0
-fi
-[ -n "$src" ] || exit 0
-
-setsid -f wl-mirror --fullscreen-output "$cur" "$src"
-
-sleep 0.3
-umbriel msg output-focus-next   # or focus "$src" by name, if umbriel supports it
-''' }
+"Mod+Alt+P" = { repeat = false, action = "spawn noctalia msg plugin user/screen_mirror:mirror focused toggle" }
 
 # Scratchpad
 "Mod+Shift+Space" = "window-move-to-scratchpad general"
