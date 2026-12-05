@@ -27,7 +27,6 @@ drag_lock = "timeout"
 
 [input.touchpad.gestures.four_finger]
 up = "overview_spread"
-down = "overview_spread"
 
 [input.tablet]
 enabled = true
