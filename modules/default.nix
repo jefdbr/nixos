@@ -16,7 +16,6 @@
     ./keyring.nix
     ./theme.nix
     ./zsh.nix
-    ./kitty.nix
     ./emacs.nix
     ./direnv.nix
     ./gpg.nix

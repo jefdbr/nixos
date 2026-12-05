@@ -3,7 +3,7 @@
 # ══════════════════════════════════════════
 
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "/home/jeffrey/.local/bin/vw-backup.sh"]
 show_cheatsheet = false
 focus_on_activate = true
 
@@ -201,20 +201,32 @@ layout.mode = "dwindle"
 "Mod+P" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+P" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
 "Mod+Alt+P" = { repeat = false, action = '''spawn
-# If running kill and exit
-pkill -x wl-mirror && umbriel msg output-focus-next && exit 0
+# Toggle off
+if pkill -x wl-mirror; then
+  umbriel msg output-focus-next
+  exit 0
+fi
 
-o="$(umbriel outputs --json)"
-
+o="$(umbriel outputs --json)" || exit 1
 cur="$(printf '%s' "$o" | jq -r '.[] | select(.focused) | .name')"
+others="$(printf '%s' "$o" | jq -r '.[] | select(.enabled and (.focused | not)) | .name')"
 
-src="$(printf '%s' "$o" | jq -r '.[] | select(.enabled and (.focused | not)) | .name' | noctalia dmenu -p 'Mirror onto this screen…')" || exit 0
+[ -n "$cur" ] && [ -n "$others" ] || exit 0
 
-wl-mirror --fullscreen-output "$cur" "$src" &
+# Skip the menu when there's only one choice
+if [ "$(printf '%s\n' "$others" | wc -l)" -eq 1 ]; then
+  src="$others"
+else
+  src="$(printf '%s\n' "$others" | noctalia dmenu -p 'Show which screen here?')" || exit 0
+fi
+[ -n "$src" ] || exit 0
+
+setsid -f wl-mirror --fullscreen-output "$cur" "$src"
 
 sleep 0.3
-umbriel msg output-focus-next
+umbriel msg output-focus-next   # or focus "$src" by name, if umbriel supports it
 ''' }
 
 # Scratchpad

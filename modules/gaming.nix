@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  user,
+  ...
+}:
 let
   proton-cachyos-bin = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "proton-cachyos";
@@ -29,6 +33,11 @@ in
         ];
     })
   ];
+
+  home-manager.users.${user} = { config, ... }: {
+    home.file.".local/share/Steam/compatibilitytools.d".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/heroic/tools/proton";
+  };
 
   programs = {
     gamemode.enable = true;
