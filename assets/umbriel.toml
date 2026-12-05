@@ -151,10 +151,6 @@ default_floating = true
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
 [[window_rule]]
-match.is_alone = true
-default_maximize_to_edges = true
-
-[[window_rule]]
 match.app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-Default$" # Bitwarden extension popup
 default_floating = true
 
