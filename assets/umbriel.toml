@@ -285,10 +285,10 @@ umbriel msg output-focus-next   # or focus "$src" by name, if umbriel supports i
 "Mod+Alt+Shift+J" = "window-move-down"
 "Mod+Alt+Shift+Down" = "window-move-down"
 
-"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Super_L" = { release = "submap reset" }
+
 "Mod+R" = { action = "submap resize", repeat = false }
-"submap[resize],H" = "window-modify-primary-extent -0.01"
-"submap[resize],L" = "window-modify-primary-extent 0.01"
-"submap[resize],J" = "window-modify-secondary-extent -0.01"
-"submap[resize],K" = "window-modify-secondary-extent 0.01"
-"submap[resize],Escape" = "submap reset"
+"submap[resize],Mod+H" = "window-modify-primary-extent -0.01"
+"submap[resize],Mod+L" = "window-modify-primary-extent 0.01"
+"submap[resize],Mod+J" = "window-modify-secondary-extent -0.01"
+"submap[resize],Mod+K" = "window-modify-secondary-extent 0.01"
