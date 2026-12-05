@@ -22,6 +22,8 @@ numlock_toggle = true
 tap = true
 natural_scroll = true
 scroll_factor = 1.0
+tap_and_drag = true
+drag_lock = "timeout"
 
 [input.tablet]
 enabled = true

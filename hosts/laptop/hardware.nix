@@ -2,6 +2,7 @@
   config,
   lib,
   inputs,
+  pkgs,
   modulesPath,
   ...
 }:
@@ -10,6 +11,8 @@
     (modulesPath + "/installer/scan/not-detected.nix")
     inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
   ];
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   boot.initrd.availableKernelModules = [
     "xhci_pci"
