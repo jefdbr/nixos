@@ -61,6 +61,7 @@
   };
 
   services = {
+    flatpak.enable = true;
     openssh = {
       enable = true;
       settings = {
