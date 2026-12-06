@@ -75,6 +75,9 @@ background_blur = false
 shortcuts = false
 close_buttons = false
 
+[overview.spread]
+all_outputs = false
+
 # ══════════════════════════════════════════
 #  APPEARANCE
 # ══════════════════════════════════════════

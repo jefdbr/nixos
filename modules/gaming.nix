@@ -23,6 +23,7 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
+    prismlauncher
     mangohud
     bolt-launcher
     (heroic.override {
@@ -33,6 +34,8 @@ in
         ];
     })
   ];
+
+  hardware.graphics.enable = true;
 
   home-manager.users.${user} = { config, ... }: {
     home.file.".local/share/Steam/compatibilitytools.d".source =
