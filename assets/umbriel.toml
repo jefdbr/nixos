@@ -74,6 +74,7 @@ workspace_wallpaper = false
 background_blur = false
 shortcuts = false
 close_buttons = false
+titles = false
 
 [overview.spread]
 all_outputs = false
