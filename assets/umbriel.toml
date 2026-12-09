@@ -197,6 +197,7 @@ layout.mode = "dwindle"
 "Mod+X" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+S" = { action = '''spawn grep '^Host ' ~/.ssh/config | grep -v '\*' | awk '{print $2}' | noctalia dmenu -p 'Search servers...' | xargs -I{} kitty ssh {}''', repeat = false }
+"Mod+B" = { action = "spawn kitty btop", repeat = false }
 
 # Media / brightness
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 1", allow_when_locked = true }
