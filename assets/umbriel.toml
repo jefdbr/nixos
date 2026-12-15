@@ -9,6 +9,7 @@ focus_on_activate = true
 
 [environment]
 XKB_DEFAULT_LAYOUT = "be"
+_JAVA_AWT_WM_NONREPARENTING = "1"
 
 # ══════════════════════════════════════════
 #  INPUT
@@ -39,7 +40,7 @@ enabled = false
 accel_profile = "flat"
 
 [input.focus]
-follows_mouse = "always"
+follows_mouse = "sloppy"
 follows_mouse_max_scroll = 0.0
 hover_raises = false
 
@@ -70,14 +71,17 @@ extent_presets = [0.33333, 0.5, 0.66667, 1.0]
 default_extent_fraction = 1.0
 
 [overview]
-workspace_wallpaper = false
-background_blur = false
 shortcuts = false
 close_buttons = false
 titles = false
 
 [overview.spread]
 all_outputs = false
+
+[[scratchpad]]
+name = "general"
+layout.mode = "dwindle"
+
 
 # ══════════════════════════════════════════
 #  APPEARANCE
@@ -114,14 +118,14 @@ blur_optimized = false
 # ══════════════════════════════════════════
 
 [[window_rule]]
-match.app_id = "^(kitty|Nautilus|org[.]gnome[.]Nautilus)$"
+match.app_id = "^(kitty|Nautilus|org[.]gnome[.]Nautilus|dev[.]noctalia[.]luciole)$"
 opacity = 0.85
 blur = true
 blur_optimized = false
 
 # Floating utilities (steam: everything except the main window)
 [[window_rule]]
-match.app_id = "^(Nautilus|org[.]gnome[.]Nautilus|dev[.]noctalia[.]Noctalia[.]Settings)$"
+match.app_id = "^(Nautilus|org[.]gnome[.]Nautilus|dev[.]noctalia[.]Noctalia[.]Settings|dev[.]noctalia[.]luciole)$"
 default_floating = true
 default_floating_size = { width = 0.5, height = 0.666 }
 
@@ -154,6 +158,13 @@ default_focused = false
 default_pinned = true
 
 [[window_rule]]
+match.app_id = "^steam_app_.*$"
+vrr = "always"
+tearing = true
+confine_pointer = true
+border_width = 0
+
+[[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
@@ -161,20 +172,23 @@ default_position = { x = 20, y = 20, anchor = "bottom_right" }
 [[window_rule]]
 match.app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-Default$" # Bitwarden extension popup
 default_floating = true
+block_capture = true
 
 [[window_rule]]
 match.layout = "stacking"
 title_bar = "forced"
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_pinned = true
 
 # ══════════════════════════════════════════
 #  KEY BINDINGS
 #  Defining [keybinds] replaces all of Umbriel's built-in binds.
 #  Mod = Super (Alt when running nested inside another compositor).
 # ══════════════════════════════════════════
-
-[[scratchpad]]
-name = "general"
-layout.mode = "dwindle"
 
 [keybinds]
 
@@ -190,10 +204,10 @@ layout.mode = "dwindle"
 "Mod+Shift+L" = "workspace-set-layout toggle scrolling dwindle stacking"
 
 # App launchers
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+T" = { action = "spawn kitty", repeat = false }
 "Mod+F" = { action = "spawn helium", repeat = false }
 "Mod+E" = { action = "spawn emacsclient -c -a ''", repeat = false }
-"Mod+A" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+X" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+S" = { action = '''spawn grep '^Host ' ~/.ssh/config | grep -v '\*' | awk '{print $2}' | noctalia dmenu -p 'Search servers...' | xargs -I{} kitty ssh {}''', repeat = false }
@@ -263,20 +277,8 @@ layout.mode = "dwindle"
 "Mod+Alt+J" = "window-move-down"
 "Mod+Alt+Down" = "window-move-down"
 
-# Consume / expel
-"Mod+Alt+Shift+H" = "window-consume-or-expel-left"
-"Mod+Alt+Shift+Left" = "window-consume-or-expel-left"
-"Mod+Alt+Shift+L" = "window-consume-or-expel-right"
-"Mod+Alt+Shift+Right" = "window-consume-or-expel-right"
-"Mod+Alt+Shift+K" = "window-move-up"
-"Mod+Alt+Shift+Up" = "window-move-up"
-"Mod+Alt+Shift+J" = "window-move-down"
-"Mod+Alt+Shift+Down" = "window-move-down"
-
-"Super_L" = { release = "submap reset" }
-
-"Mod+R" = { action = "submap resize", repeat = false }
-"submap[resize],Mod+H" = "window-modify-primary-extent -0.01"
-"submap[resize],Mod+L" = "window-modify-primary-extent 0.01"
-"submap[resize],Mod+J" = "window-modify-secondary-extent -0.01"
-"submap[resize],Mod+K" = "window-modify-secondary-extent 0.01"
+# Resizing
+"Mod+Alt+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Alt+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Alt+Shift+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Alt+Shift+Equal" = "window-modify-secondary-extent +0.02"
